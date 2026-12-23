@@ -6,6 +6,8 @@ All notable changes to Totpy are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
 ### Added
 
 - Scan a QR code with your device's camera: click **+ → Use camera** and hold the code up to it.
@@ -58,7 +60,8 @@ First public release.
 - Auto-lock and a clock-drift warning
 - Light and dark themes
 
-[Unreleased]: https://github.com/amit-y11/totpy/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/amit-y11/totpy/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/amit-y11/totpy/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/amit-y11/totpy/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/amit-y11/totpy/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/amit-y11/totpy/releases/tag/v1.0.0
