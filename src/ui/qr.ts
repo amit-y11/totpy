@@ -34,14 +34,19 @@ function withJsQr(bitmap: ImageBitmap): string[] {
   return result ? [result.data] : [];
 }
 
-/** Returns the first otpauth:// or otpauth-migration:// link found in `blob`. */
+/** Returns the first otpauth:// or otpauth-migration:// link found in `bitmap`. */
+export async function findAccountLink(bitmap: ImageBitmap): Promise<string | undefined> {
+  const isAccountLink = (v: string) => /^otpauth(-migration)?:/i.test(v);
+  return (
+    (await withBarcodeDetector(bitmap)).find(isAccountLink) ?? withJsQr(bitmap).find(isAccountLink)
+  );
+}
+
+/** Reads the 2FA link from an image file or screenshot. */
 export async function readAccountQr(blob: Blob): Promise<string> {
   const bitmap = await createImageBitmap(blob);
   try {
-    const isAccountLink = (v: string) => /^otpauth(-migration)?:/i.test(v);
-    const found =
-      (await withBarcodeDetector(bitmap)).find(isAccountLink) ??
-      withJsQr(bitmap).find(isAccountLink);
+    const found = await findAccountLink(bitmap);
     if (!found) throw new Error('No 2FA QR code found');
     return found;
   } finally {

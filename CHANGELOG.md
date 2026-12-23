@@ -6,6 +6,12 @@ All notable changes to Totpy are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Scan a QR code with your device's camera: click **+ → Use camera** and hold the code up to it.
+  Handy for codes on paper or on your phone, including Google Authenticator exports. The first
+  time, Totpy opens in a tab so Chrome can ask for camera access.
+
 ## [1.1.0] - 2026-10-22
 
 ### Added

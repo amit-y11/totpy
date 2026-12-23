@@ -61,7 +61,7 @@ in the browser, where you actually need them, without giving up on security:
 
 **Adding accounts**
 
-- Scan a QR code shown on the current page, or upload a QR image
+- Scan a QR code shown on the current page or with your camera, or upload a QR image
 - Paste an `otpauth://` link, or type the setup key
 - Import everything from **Google Authenticator** (its "Transfer accounts" QR code)
 - Import a list of `otpauth://` links from another app
@@ -118,7 +118,7 @@ newer.
    outside the browser; it is the only way back in if you forget the password. Then choose
    whether to unlock with a **passkey** on this device, or skip it for now.
 2. **Add an account.** On a site's 2FA setup page, open Totpy, click **+** and choose **Scan QR on
-   page**. You can also upload a QR image, paste a link or type the setup key.
+   page**. You can also use your camera, upload a QR image, paste a link or type the setup key.
 3. **Sign in.** When a site asks for a code, open Totpy and click **Fill**, or right-click the
    code field and choose **Insert 2FA code**. Clicking a code copies it.
 
@@ -217,9 +217,9 @@ tested yet, and Google Drive sync needs Google Chrome. Firefox support is on the
 <details>
 <summary><strong>How do I move from Google Authenticator?</strong></summary>
 
-In Google Authenticator, choose **Transfer accounts → Export accounts**. Take a photo of the QR
-code with another device, then in Totpy click **+ → Upload QR**. All accounts are imported at
-once.
+In Google Authenticator, choose **Transfer accounts → Export accounts**. In Totpy, click
+**+ → Use camera** and hold your phone up to the camera. No camera? Take a photo of the QR code
+with another device and choose **Upload QR** instead. All accounts are imported at once.
 
 </details>
 
@@ -240,7 +240,7 @@ Not yet. Totpy supports time-based codes (TOTP), which almost every service uses
 ## Roadmap
 
 - [ ] Publish to the Chrome Web Store
-- [ ] Scan QR codes with the computer's camera
+- [x] Scan QR codes with the computer's camera
 - [ ] Groups and favorites
 - [ ] Translations
 - [ ] Firefox support

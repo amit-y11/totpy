@@ -53,6 +53,7 @@ import {
   setError,
   toast,
 } from '../ui/dom.ts';
+import { cameraAllowed, readCameraQr } from '../ui/camera.ts';
 import { readAccountQr } from '../ui/qr.ts';
 
 const VIEWS = [
@@ -65,9 +66,13 @@ const VIEWS = [
   'recover',
   'list',
   'edit',
+  'camera',
 ] as const;
 type View = (typeof VIEWS)[number];
 const RING = 2 * Math.PI * 7;
+// The popup reopens itself as a tab with this query when it needs camera access.
+const CAMERA_TAB_QUERY = '?camera';
+const inTab = location.search === CAMERA_TAB_QUERY;
 
 interface Row {
   li: HTMLLIElement;
@@ -83,10 +88,14 @@ let ticker: ReturnType<typeof setInterval> | undefined;
 let activeTab: chrome.tabs.Tab | undefined;
 // Where "Forgot password?" was clicked: the local vault or a synced one.
 let recoverSource: 'local' | ProviderId = 'local';
+// Set in the camera tab until the camera has been opened once the vault is unlocked.
+let cameraRequested = inTab;
+let cameraScan: AbortController | undefined;
 
 const isVisible = (view: View) => !$(`#view-${view}`).hidden;
 
 function show(name: View): void {
+  if (name !== 'camera') cameraScan?.abort();
   for (const view of VIEWS) $(`#view-${view}`).hidden = view !== name;
   const focusable = document.querySelector<HTMLInputElement>(
     `#view-${name} input:not([type="hidden"]):not([type="checkbox"])`,
@@ -96,6 +105,9 @@ function show(name: View): void {
 
 async function init(): Promise<void> {
   hydrateIcons();
+  document.body.classList.toggle('in-tab', inTab);
+  // There is no other page to scan from the camera tab.
+  $('#btn-scan').hidden = inTab;
   [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true }).catch(() => []);
   if (!(await isInitialized())) {
     const synced = await chromeSync.read().catch(() => null);
@@ -117,6 +129,11 @@ async function openList(): Promise<void> {
   show('list');
   $('#search').focus();
   void renderClockWarning();
+  if (cameraRequested) {
+    cameraRequested = false;
+    openEditor();
+    void scanWithCamera();
+  }
 }
 
 function passwordPair(form: HTMLFormElement): string {
@@ -596,6 +613,43 @@ $('#btn-scan').addEventListener('click', () =>
   }),
 );
 
+async function scanWithCamera(): Promise<void> {
+  cameraScan?.abort();
+  const scan = new AbortController();
+  cameraScan = scan;
+  setError(editForm);
+  $('#camera-live').hidden = false;
+  $('#camera-failed').hidden = true;
+  show('camera');
+  let link: string;
+  try {
+    link = await readCameraQr($<HTMLVideoElement>('#camera-video'), scan.signal);
+  } catch (err) {
+    if (scan.signal.aborted) return;
+    $('#camera-error').textContent = errorMessage(err);
+    $('#camera-live').hidden = true;
+    $('#camera-failed').hidden = false;
+    return;
+  }
+  show('edit');
+  await runImport(() => useAccountLinks(link));
+}
+
+$('#btn-camera').addEventListener('click', () =>
+  runImport(async () => {
+    if (inTab || (await cameraAllowed())) {
+      await scanWithCamera();
+      return;
+    }
+    await chrome.tabs.create({
+      url: chrome.runtime.getURL(`popup/popup.html${CAMERA_TAB_QUERY}`),
+    });
+    window.close();
+  }),
+);
+$('#camera-retry').addEventListener('click', () => void scanWithCamera());
+$('#camera-back').addEventListener('click', () => show('edit'));
+
 $<HTMLInputElement>('#qr-file').addEventListener('change', (event) => {
   const input = event.target as HTMLInputElement;
   const file = input.files?.[0];
@@ -652,7 +706,7 @@ $('#btn-delete').addEventListener('click', async () => {
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area === 'session' && changes.vaultKey && !changes.vaultKey.newValue) {
     clearInterval(ticker);
-    if (isVisible('list') || isVisible('edit')) await showUnlock();
+    if (isVisible('list') || isVisible('edit') || isVisible('camera')) await showUnlock();
     return;
   }
   if (area !== 'local' || !isVisible('list')) return;

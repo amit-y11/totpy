@@ -23,7 +23,16 @@ export interface Extension {
   url(path: string): string;
 }
 
-export async function launch({ extension = true } = {}): Promise<Extension> {
+export interface LaunchOptions {
+  extension?: boolean;
+  /** Extra Chrome command-line switches. */
+  args?: string[];
+}
+
+export async function launch({
+  extension = true,
+  args = [],
+}: LaunchOptions = {}): Promise<Extension> {
   const dist = resolve(import.meta.dirname, '../dist');
   if (extension && !existsSync(`${dist}/manifest.json`)) {
     throw new Error('dist/ is missing. Run `npm run build` first.');
@@ -33,7 +42,7 @@ export async function launch({ extension = true } = {}): Promise<Extension> {
     headless: true,
     pipe: true,
     enableExtensions: extension,
-    args: ['--no-first-run', '--no-default-browser-check'],
+    args: ['--no-first-run', '--no-default-browser-check', ...args],
   });
   const id = extension ? await browser.installExtension(dist) : '';
   return { browser, id, url: (path) => `chrome-extension://${id}/${path}` };

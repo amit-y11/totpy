@@ -188,9 +188,10 @@
       </header>
       <div class="pad stack">
         <div id="import-tools" class="stack">
+          <button id="btn-scan" type="button"><i data-icon="scan"></i> Scan QR on page</button>
           <div class="row">
-            <button id="btn-scan" type="button" class="grow">
-              <i data-icon="scan"></i> Scan QR on page
+            <button id="btn-camera" type="button" class="grow">
+              <i data-icon="camera"></i> Use camera
             </button>
             <label class="button grow">
               <i data-icon="image"></i> Upload QR
@@ -262,6 +263,27 @@
             <button class="primary" type="submit">Save</button>
           </div>
         </form>
+      </div>
+    </section>
+
+    <section id="view-camera" class="view" hidden>
+      <header class="toolbar">
+        <button id="camera-back" class="icon" type="button" title="Back">
+          <i data-icon="back"></i>
+        </button>
+        <h2>Scan with camera</h2>
+      </header>
+      <div class="pad stack">
+        <div id="camera-live" class="stack">
+          <video id="camera-video" class="camera" muted playsinline></video>
+          <p class="hint center-text">
+            Hold the QR code up to the camera. It is read on this device, and no picture is kept.
+          </p>
+        </div>
+        <div id="camera-failed" class="stack" hidden>
+          <p id="camera-error" class="error" role="alert"></p>
+          <button id="camera-retry" type="button">Try again</button>
+        </div>
       </div>
     </section>
 

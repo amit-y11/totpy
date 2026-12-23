@@ -305,6 +305,33 @@ body {
   height: 15px;
 }
 
+/* Camera */
+
+.camera {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  background: var(--surface);
+  object-fit: cover;
+}
+
+.camera.mirrored {
+  transform: scaleX(-1);
+}
+
+/* Opened in a tab, to ask for camera access */
+
+body.in-tab {
+  max-height: none;
+  margin: 48px auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.in-tab .toolbar {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
 .row label {
   min-width: 0;
 }

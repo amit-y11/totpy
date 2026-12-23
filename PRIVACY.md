@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: October 22, 2026_
+_Last updated: December 23, 2026_
 
 Totpy does not collect, transmit or sell any personal data. It has no analytics
 and no servers.
@@ -20,6 +20,9 @@ and no servers.
   cannot access your other files. Google receives only ciphertext.
 - **Screen capture:** "Scan QR on page" captures the visible tab only when you click it. The
   image is decoded locally and discarded.
+- **Camera (optional):** "Use camera" turns on your camera only when you click it, after Chrome
+  has asked for your permission, and turns it off when a code is found or you leave that screen.
+  The video is decoded locally. Nothing is recorded, stored or sent.
 - **Filling codes:** when you click **Fill** or **Insert 2FA code**, the extension types the
   code into the page you are on. It gets access to that tab only for that click.
 - **Clock check:** at most every 6 hours, the popup sends an empty request to

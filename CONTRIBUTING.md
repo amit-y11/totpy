@@ -73,7 +73,7 @@ src/
     clock.ts             clock-drift check
   popup/                 toolbar popup
   options/               settings page
-  ui/                    shared styles, DOM helpers, QR decoding
+  ui/                    shared styles, DOM helpers, QR decoding, camera scanning
 tests/                   unit tests
 e2e/                     end-to-end tests in headless Chrome
 scripts/                 build, package and icon scripts
